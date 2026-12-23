@@ -238,7 +238,7 @@ export function PaySheet({
           const newBal = driverBalance(driver, salaryForMonth, st.payouts, 0, date);
           const balAbs = Math.abs(Math.round(newBal));
           const balText = newBal > 0 ? `Company owes ₹${balAbs}` : newBal < 0 ? `Driver owes / advance ₹${balAbs}` : "Settled (₹0)";
-          const lines = [`Hi ${driver.name},`, `Paid ${inr(amt)} as ${kindLabel}${note ? ` — ${note}` : ""}.`, `Date: ${date}`, `Balance: ${balText}`];
+          const lines = [`Hi ${driver.name},`, `Paid ${inr(amt)} as ${kindLabel}${note ? ` — ${note}` : ""}.`, `Date: ${date.split("-").reverse().join("/")}`, `Balance: ${balText}`];
           if (driver.mobile) openWhatsApp(driver.mobile, lines.join("\n"));
         } catch {}
 
@@ -298,7 +298,7 @@ export function PaySheet({
         const lines = [
           `Hi ${driver.name},`,
           `Paid ${inr(amt)} as ${kindLabel}${note ? ` — ${note}` : ""}.`,
-          `Date: ${date}`,
+          `Date: ${date.split("-").reverse().join("/")}`,
           `Balance: ${balText}`,
         ];
         const text = lines.join("\n");
