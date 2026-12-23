@@ -231,6 +231,17 @@ export function PaySheet({
       }
       onOpenChange(false);
       if (extraPaid) {
+        // also open WhatsApp
+        try {
+          const st = useFinance.getState();
+          const kindLabel = "Extra work";
+          const newBal = driverBalance(driver, salaryForMonth, st.payouts, 0, date);
+          const balAbs = Math.abs(Math.round(newBal));
+          const balText = newBal > 0 ? `Company owes ₹${balAbs}` : newBal < 0 ? `Driver owes / advance ₹${balAbs}` : "Settled (₹0)";
+          const lines = [`Hi ${driver.name},`, `Paid ${inr(amt)} as ${kindLabel}${note ? ` — ${note}` : ""}.`, `Date: ${date}`, `Balance: ${balText}`];
+          if (driver.mobile) openWhatsApp(driver.mobile, lines.join("\n"));
+        } catch {}
+
         toast.success(`Extra work ${inr(amt)} recorded (already paid — no balance change)`);
       } else {
         toast.success(`Extra work ${inr(amt)} unpaid — company owes`);
